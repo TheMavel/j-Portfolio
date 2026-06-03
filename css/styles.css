@@ -1090,3 +1090,106 @@ main,
     animation: none;
   }
 }
+
+/* Waitlist / Newsletter Section */
+.waitlist {
+  text-align: center;
+  border-top: 1px solid var(--blue-100);
+  background: linear-gradient(180deg, rgba(219, 234, 254, 0.2), transparent);
+}
+
+.waitlist h2 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.waitlist-form {
+  max-width: 600px;
+  margin: 2rem auto 0;
+}
+
+.form-input-group {
+  display: flex;
+  background: var(--white);
+  border: var(--brutal-border);
+  border-radius: var(--brutal-radius);
+  box-shadow: var(--brutal-shadow);
+  padding: 0.35rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.form-input-group:focus-within {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.form-input-group input[type="email"] {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.85rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--slate-900);
+}
+
+.form-input-group input[type="email"]:focus {
+  outline: none;
+}
+
+.form-input-group .btn {
+  border-radius: 8px;
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  border: 2px solid var(--ink);
+  background: var(--blue-600);
+  color: var(--white);
+  box-shadow: none;
+}
+
+.form-input-group .btn:hover {
+  transform: none;
+  background: var(--blue-700);
+}
+
+.form-feedback {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-height: 1.5rem;
+}
+
+.form-feedback.success {
+  color: var(--blue-600);
+}
+
+.form-feedback.error {
+  color: #ef4444;
+}
+
+@media (max-width: 600px) {
+  .form-input-group {
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    gap: 0.75rem;
+  }
+
+  .form-input-group input[type="email"] {
+    background: var(--white);
+    border: var(--brutal-border);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 1rem;
+  }
+
+  .form-input-group .btn {
+    width: 100%;
+    border: var(--brutal-border);
+    box-shadow: 3px 3px 0 var(--yellow-500);
+    padding: 1rem;
+  }
+}

@@ -312,4 +312,105 @@ Ton: klar, motivierend, ohne Buzzword-Bingo. Sprache: Deutsch.`;
     tipIndex = (tipIndex + 1) % tips.length;
     document.querySelector("#tip-display .tip-text").textContent = tips[tipIndex];
   });
+
+  // —— Waitlist Newsletter form & storage ——
+  const WEBHOOK_URL = ""; // Füge hier deine n8n Webhook URL ein!
+
+  const waitlistForm = document.getElementById("waitlist-form");
+  const waitlistEmail = document.getElementById("waitlist-email");
+  const waitlistFeedback = document.getElementById("waitlist-feedback");
+  const adminTrigger = document.getElementById("waitlist-admin-trigger");
+
+  waitlistForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = waitlistEmail.value.trim();
+    if (!email) return;
+
+    waitlistFeedback.textContent = "";
+    waitlistFeedback.className = "form-feedback";
+
+    // 1. Get current list from localStorage
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem("newsletter_waitlist")) || [];
+    } catch (err) {
+      list = [];
+    }
+
+    // Check if email already registered
+    const exists = list.some(item => item.email.toLowerCase() === email.toLowerCase());
+    if (exists) {
+      waitlistFeedback.textContent = "Du bist bereits auf der Warteliste eingetragen!";
+      waitlistFeedback.classList.add("error");
+      return;
+    }
+
+    // Save to list
+    const newEntry = {
+      email: email,
+      timestamp: new Date().toISOString()
+    };
+    list.push(newEntry);
+    localStorage.setItem("newsletter_waitlist", JSON.stringify(list));
+
+    // Dynamic queue position (offset of 127 for a premium look)
+    const queuePos = 127 + list.length;
+
+    // Show success feedback
+    waitlistFeedback.textContent = `Erfolgreich eingetragen! Du bist auf Platz #${queuePos} der Warteliste.`;
+    waitlistFeedback.classList.add("success");
+    waitlistEmail.value = "";
+
+    // 2. Optional: Forward to webhook (e.g. n8n workflow)
+    if (WEBHOOK_URL) {
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(newEntry)
+      }).catch(err => {
+        console.error("Webhook submission failed:", err);
+      });
+    }
+  });
+
+  // Admin feature: download waitlist as CSV after 5 clicks on Section Label
+  let clickCount = 0;
+  adminTrigger?.addEventListener("click", () => {
+    clickCount++;
+    if (clickCount >= 5) {
+      clickCount = 0;
+      exportWaitlistToCSV();
+    }
+  });
+
+  function exportWaitlistToCSV() {
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem("newsletter_waitlist")) || [];
+    } catch (err) {
+      list = [];
+    }
+
+    if (list.length === 0) {
+      alert("Es sind noch keine E-Mail-Adressen auf der Warteliste registriert!");
+      return;
+    }
+
+    // Build CSV content
+    let csvContent = "data:text/csv;charset=utf-8,E-Mail,Eintragungsdatum\n";
+    list.forEach(entry => {
+      csvContent += `"${entry.email.replace(/"/g, '""')}","${entry.timestamp}"\n`;
+    });
+
+    // Create download link
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `warteliste_newsletter_${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
 })();
