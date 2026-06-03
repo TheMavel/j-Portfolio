@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jakow Smirin Design System & Styleguide. Eine interaktive Übersicht aller Branding-Elemente, Komponenten und Utilitys." />
+  <title>Jakow Smirin | Design System & Styleguide</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* ==========================================
+       1. CORE DESIGN SYSTEM TOKENS (Website)
+       ========================================== */
+    :root {
+      /* Palette */
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-300: #93c5fd;
+      --blue-400: #60a5fa;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      
+      --yellow-300: #fde047;
+      --yellow-400: #facc15;
+      --yellow-500: #eab308;
+      
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      
+      --white: #ffffff;
+      --ink: #0f172a;
+      
+      /* Brutalist Border & Shadows */
+      --brutal-border: 3px solid var(--ink);
+      --brutal-shadow: 5px 5px 0 var(--ink);
+      --brutal-shadow-blue: 6px 6px 0 var(--blue-600);
+      --brutal-shadow-yellow: 6px 6px 0 var(--yellow-500);
+      --brutal-radius: 12px;
+      
+      /* Typography */
+      --font-display: "Space Grotesk", "Outfit", system-ui, sans-serif;
+      --font-body: "DM Sans", system-ui, sans-serif;
+      
+      /* Layout & Dimensions */
+      --header-h: 88px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 4px 24px rgba(37, 99, 235, 0.08);
+      --shadow-lg: 0 20px 50px rgba(37, 99, 235, 0.12);
+    }
+
+    /* ==========================================
+       2. DOCUMENTATION GUIDE INTERFACE STYLING
+       ========================================== */
+    body.ds-body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar docs navigation */
+    .ds-sidebar {
+      width: 280px;
+      background: #0f172a;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2rem 1.5rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .ds-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .ds-logo-icon {
+      background: var(--blue-600);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.25rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 2px solid var(--white);
+      box-shadow: 2px 2px 0 var(--yellow-400);
+    }
+
+    .ds-logo-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .ds-logo-tag {
+      font-size: 0.7rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--blue-300);
+      margin-left: 4px;
+    }
+
+    .ds-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ds-nav-title {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+      font-weight: 700;
+    }
+
+    .ds-nav-title:first-child {
+      margin-top: 0;
+    }
+
+    .ds-nav-link {
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ds-nav-link:hover, .ds-nav-link.active {
+      color: var(--white);
+      background: rgba(59, 130, 246, 0.15);
+    }
+
+    .ds-nav-link.active {
+      border-left: 3px solid var(--blue-500);
+      padding-left: calc(0.85rem - 3px);
+      font-weight: 600;
+    }
+
+    /* Main container */
+    .ds-main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 3rem 4rem 5rem;
+      max-width: 1200px;
+    }
+
+    /* Header Bar */
+    .ds-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .ds-header-title h1 {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--white);
+    }
+
+    .ds-header-title p {
+      color: #94a3b8;
+      margin: 0.35rem 0 0;
+      font-size: 1.05rem;
+    }
+
+    .ds-badge-status {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #10b981;
+      padding: 0.4rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ds-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* Card styling for documentation containers */
+    .ds-section {
+      background: #131c31;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 3.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .ds-section-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 0.75rem;
+    }
+
+    .ds-section-desc {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* Grid layout utilities for docs */
+    .ds-token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Color Swatch card inside guide */
+    .ds-swatch {
+      background: #1e294b;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .ds-swatch:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .ds-swatch-color {
+      height: 110px;
+      width: 100%;
+      position: relative;
+    }
+
+    .ds-swatch-info {
+      padding: 1rem;
+    }
+
+    .ds-swatch-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .ds-swatch-var {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--blue-300);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .ds-swatch-hex {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Component wrapper inside docs */
+    .ds-playground-card {
+      background: #18223f;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .ds-playground-header {
+      background: #0f162e;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .ds-playground-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    .ds-playground-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .ds-doc-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .ds-doc-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .ds-doc-btn.copy-active {
+      background: var(--blue-600);
+      color: var(--white);
+      border-color: var(--blue-600);
+    }
+
+    /* Target rendering area for website components */
+    .ds-playground-preview {
+      padding: 3rem;
+      background: var(--slate-50); /* Renders in website context by default */
+      color: var(--slate-800);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      transition: background 0.3s;
+    }
+
+    .ds-playground-preview.dark-context {
+      background: var(--slate-900);
+      color: var(--white);
+    }
+
+    /* View Code block */
+    .ds-playground-code {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      background: #090e1f;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .ds-playground-code.open {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .ds-playground-code pre {
+      margin: 0;
+      padding: 1.25rem 1.5rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Clipboard toast feedback */
+    .ds-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #10b981;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .ds-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typography items details */
+    .ds-type-item {
+      display: flex;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .ds-type-item:last-child {
+      border-bottom: none;
+    }
+
+    .ds-type-info {
+      width: 250px;
+      flex-shrink: 0;
+      padding-right: 2rem;
+    }
+
+    .ds-type-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .ds-type-details {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .ds-type-preview {
+      flex: 1;
+      color: var(--slate-900);
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    /* Contrast checker utility box */
+    .ds-contrast-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .ds-contrast-inputs {
+      background: #1a2238;
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .ds-contrast-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .ds-contrast-field label {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .ds-contrast-select-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .ds-contrast-input {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      color: var(--white);
+      font-family: monospace;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .ds-contrast-picker {
+      width: 40px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .ds-contrast-swatch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .ds-contrast-preset {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .ds-contrast-preset:hover {
+      transform: scale(1.15);
+    }
+
+    .ds-contrast-results {
+      background: #1a2238;
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ds-contrast-preview-panel {
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .ds-contrast-preview-text-lg {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .ds-contrast-preview-text-sm {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .ds-contrast-metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .ds-contrast-ratio-number {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .ds-contrast-verdicts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+    }
+
+    .ds-verdict {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .ds-verdict-pass { color: #10b981; }
+    .ds-verdict-fail { color: #ef4444; }
+
+    /* ==========================================
+       3. ORIGINAL WEBSITE STYLES FOR PREVIEWS
+       ========================================== */
+    /* Import styles directly relevant for rendered site components */
+    
+    /* Neo-brutalism utilities */
+    .brutal-sticker {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--yellow-300);
+      border: var(--brutal-border);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .highlight-brutal {
+      color: var(--blue-600);
+      background: var(--yellow-300);
+      padding: 0 0.12em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .display-xl {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem); /* Slightly shrunk display-xl for preview blocks */
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .display-lg {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.85rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-radius: 8px;
+      border: var(--brutal-border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      transform: translate(-3px, -3px);
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: var(--white);
+      box-shadow: var(--brutal-shadow-yellow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 8px 8px 0 var(--yellow-500);
+    }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--brutal-shadow);
+    }
+
+    .btn-ghost:hover {
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--brutal-radius);
+      border: var(--brutal-border);
+      box-shadow: var(--brutal-shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      max-width: 320px;
+    }
+
+    .card:hover {
+      transform: translate(-5px, -5px);
+      box-shadow: 10px 10px 0 var(--blue-600);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--slate-600);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Stat card */
+    .stat-card {
+      background: var(--white);
+      padding: 1.5rem 1.75rem;
+      border-radius: var(--brutal-radius);
+      border: var(--brutal-border);
+      box-shadow: var(--brutal-shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-width: 220px;
+    }
+
+    .stat-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .stat-card.accent {
+      background: var(--blue-600);
+      color: var(--white);
+      box-shadow: var(--brutal-shadow-yellow);
+    }
+
+    .stat-card.accent:hover {
+      box-shadow: 8px 8px 0 var(--yellow-500);
+    }
+
+    .stat-card.accent .stat-label {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .stat-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    /* Pills & Badges */
+    .skill-pill {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      background: var(--yellow-300);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--ink);
+      text-decoration: none;
+    }
+
+    .hero-badges-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .hero-badge-item {
+      padding: 0.5rem 1rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--white);
+      border: var(--brutal-border);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--blue-600);
+      color: var(--ink);
+    }
+
+    /* Forms */
+    .form-group-demo {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group-demo label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--slate-800);
+    }
+
+    .input-text-demo,
+    .textarea-demo {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--blue-100);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+
+    .input-text-demo:focus,
+    .textarea-demo:focus {
+      outline: none;
+      border-color: var(--blue-500);
+    }
+
+    .range-demo {
+      width: calc(100% - 4rem);
+      vertical-align: middle;
+      accent-color: var(--blue-600);
+    }
+
+    .range-val-demo {
+      display: inline-block;
+      margin-left: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-600);
+    }
+
+    /* Specific components - header bar */
+    .header-bar-mock {
+      width: 100%;
+      max-width: 800px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background: var(--white);
+      border: var(--brutal-border);
+      border-radius: var(--brutal-radius);
+      box-shadow: var(--brutal-shadow);
+    }
+
+    .logo-box-mock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--white);
+      background: var(--blue-600);
+      border: var(--brutal-border);
+      border-radius: 8px;
+      box-shadow: 2px 2px 0 var(--yellow-500);
+    }
+
+    .nav-links-mock {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link-mock {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.45rem 0.8rem;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+
+    .nav-link-mock:hover {
+      background: var(--blue-50);
+      border-color: var(--blue-600);
+    }
+
+    .nav-link-mock.active {
+      background: var(--blue-50);
+      border-color: var(--blue-600);
+    }
+
+    /* Specific components - timeline */
+    .timeline-mock {
+      list-style: none;
+      border-left: 2px solid var(--blue-200, #bfdbfe);
+      padding-left: 2rem;
+      margin: 0;
+      text-align: left;
+      max-width: 450px;
+    }
+
+    .timeline-mock li {
+      position: relative;
+      padding-bottom: 1.5rem;
+    }
+
+    .timeline-mock li::before {
+      content: "";
+      position: absolute;
+      left: -2rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      margin-left: -7px;
+      background: var(--yellow-400);
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--blue-500);
+    }
+
+    .timeline-mock time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-mock h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0.25rem 0;
+      color: var(--ink);
+    }
+
+    .timeline-mock p {
+      color: var(--slate-600);
+      font-size: 0.9rem;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Automation nodes block (n8n-style) */
+    .workflow-nodes-mock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .wf-node-mock {
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid #bfdbfe;
+      background: var(--white);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--ink);
+    }
+
+    .wf-node-mock:hover,
+    .wf-node-mock.active {
+      background: var(--blue-600);
+      color: var(--white);
+      border-color: var(--blue-600);
+      transform: scale(1.05);
+    }
+
+    .wf-arrow-mock {
+      color: var(--yellow-500);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .wf-output-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--blue-50);
+      border: 1px dashed var(--blue-300);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--slate-800);
+      max-width: 400px;
+      width: 100%;
+      text-align: left;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body.ds-body {
+        flex-direction: column;
+      }
+      .ds-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1.5rem;
+      }
+      .ds-main {
+        margin-left: 0;
+        padding: 2rem 1.5rem;
+      }
+      .ds-contrast-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="ds-body">
+
+  <!-- Sidebar Guide Navigation -->
+  <aside class="ds-sidebar">
+    <a href="#" class="ds-logo">
+      <div class="ds-logo-icon">JS</div>
+      <div class="ds-logo-text">Brand System <span class="ds-logo-tag">v1.0</span></div>
+    </a>
+    
+    <nav class="ds-nav">
+      <div class="ds-nav-title">Grundlagen</div>
+      <a href="#intro" class="ds-nav-link active" data-target="intro">Einführung</a>
+      <a href="#tokens" class="ds-nav-link" data-target="tokens">Farb-Tokens</a>
+      <a href="#typography" class="ds-nav-link" data-target="typography">Typografie</a>
+      
+      <div class="ds-nav-title">UI Komponenten</div>
+      <a href="#buttons" class="ds-nav-link" data-target="buttons">Buttons (Schaltflächen)</a>
+      <a href="#cards" class="ds-nav-link" data-target="cards">Karten & Panels</a>
+      <a href="#badges" class="ds-nav-link" data-target="badges">Badges & Sticker</a>
+      <a href="#forms" class="ds-nav-link" data-target="forms">Formularelemente</a>
+      
+      <div class="ds-nav-title">Spezifische Module</div>
+      <a href="#specific" class="ds-nav-link" data-target="specific">Sonder-Komponenten</a>
+      
+      <div class="ds-nav-title">Werkzeuge</div>
+      <a href="#contrast" class="ds-nav-link" data-target="contrast">Kontrast-Prüfer</a>
+    </nav>
+  </aside>
+
+  <!-- Main content pane -->
+  <main class="ds-main">
+    
+    <!-- Title Bar -->
+    <header class="ds-header">
+      <div class="ds-header-title">
+        <h1>Design System & Styleguide</h1>
+        <p>Visuelle Identität, CSS-Variablen und UI-Bibliothek von Jakow Smirin</p>
+      </div>
+      <div class="ds-badge-status">
+        <span class="ds-badge-dot"></span> Active Core System
+      </div>
+    </header>
+
+    <!-- SECTION: Einführung -->
+    <section id="intro" class="ds-section">
+      <h2 class="ds-section-title">1. Einführung & Brand-Identität</h2>
+      <p class="ds-section-desc">
+        Das Branding basiert auf einem <strong>Neo-Brutalistischen Stil</strong> gepaart mit modernen AI-Technologie-Elementen. 
+        Charakteristische Merkmale sind harte Konturen (Borders), markante Offset-Schatten (Drop-Shadows), auffallende Sticker und farbige Highlights. 
+        Die Typografie nutzt die charakterstarke serifenlose Schrift <em>Outfit</em> für markante Header, die technische <em>Space Grotesk</em> für Display-Elemente und die lesefreundliche <em>DM Sans</em> für Bodytexte.
+      </p>
+    </section>
+
+    <!-- SECTION: Farb-Tokens -->
+    <section id="tokens" class="ds-section">
+      <h2 class="ds-section-title">2. Design Farb-Tokens</h2>
+      <p class="ds-section-desc">
+        Farbe steuert das visuelle Gleichgewicht. Klicke auf ein Feld, um den Namen der <strong>CSS-Variable</strong> in die Zwischenablage zu kopieren. Doppelklick kopiert den <strong>HEX-Wert</strong>.
+      </p>
+      
+      <h3 style="font-family: var(--font-display); color: var(--white); font-size: 1.15rem; margin-bottom: 0.5rem;">Primär- & Highlight-Farben (Blau)</h3>
+      <div class="ds-token-grid">
+        <div class="ds-swatch" onclick="copyText('var(--blue-600)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#2563eb', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--blue-600);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Branding Blue (Main)</span>
+            <span class="ds-swatch-var">--blue-600</span>
+            <div class="ds-swatch-hex"><span>#2563eb</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--blue-500)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#3b82f6', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--blue-500);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Blue Light-Accent</span>
+            <span class="ds-swatch-var">--blue-500</span>
+            <div class="ds-swatch-hex"><span>#3b82f6</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--blue-400)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#60a5fa', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--blue-400);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Blue Orb Glow</span>
+            <span class="ds-swatch-var">--blue-400</span>
+            <div class="ds-swatch-hex"><span>#60a5fa</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--blue-50)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#eff6ff', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--blue-50);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Blue Hover BG</span>
+            <span class="ds-swatch-var">--blue-50</span>
+            <div class="ds-swatch-hex"><span>#eff6ff</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-display); color: var(--white); font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.5rem;">Akzentfarben (Brutalist Yellow)</h3>
+      <div class="ds-token-grid">
+        <div class="ds-swatch" onclick="copyText('var(--yellow-300)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#fde047', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--yellow-300);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Sticker Yellow</span>
+            <span class="ds-swatch-var">--yellow-300</span>
+            <div class="ds-swatch-hex"><span>#fde047</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--yellow-400)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#facc15', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--yellow-400);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Yellow Medium</span>
+            <span class="ds-swatch-var">--yellow-400</span>
+            <div class="ds-swatch-hex"><span>#facc15</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--yellow-500)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#eab308', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--yellow-500);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Shadow Accent Yellow</span>
+            <span class="ds-swatch-var">--yellow-500</span>
+            <div class="ds-swatch-hex"><span>#eab308</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-display); color: var(--white); font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.5rem;">Neutrale Töne (Slate & Ink)</h3>
+      <div class="ds-token-grid">
+        <div class="ds-swatch" onclick="copyText('var(--slate-50)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#f8fafc', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--slate-50); border: 1px solid rgba(255,255,255,0.1)"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Light BG</span>
+            <span class="ds-swatch-var">--slate-50</span>
+            <div class="ds-swatch-hex"><span>#f8fafc</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--slate-600)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#475569', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--slate-600);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Muted Slate Text</span>
+            <span class="ds-swatch-var">--slate-600</span>
+            <div class="ds-swatch-hex"><span>#475569</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--ink)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#0f172a', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--ink);"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Ink / Deep Charcoal</span>
+            <span class="ds-swatch-var">--ink</span>
+            <div class="ds-swatch-hex"><span>#0f172a</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+        <div class="ds-swatch" onclick="copyText('var(--white)', 'CSS-Variable kopiert!')" ondblclick="event.stopPropagation(); copyText('#ffffff', 'HEX-Wert kopiert!')">
+          <div class="ds-swatch-color" style="background: var(--white); border: 1px solid rgba(255,255,255,0.1)"></div>
+          <div class="ds-swatch-info">
+            <span class="ds-swatch-name">Pure White</span>
+            <span class="ds-swatch-var">--white</span>
+            <div class="ds-swatch-hex"><span>#ffffff</span><span>Klick = Var</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Typografie -->
+    <section id="typography" class="ds-section">
+      <h2 class="ds-section-title">3. Typografie & Skalierung</h2>
+      <p class="ds-section-desc">
+        Wir nutzen die Google Fonts <strong>Space Grotesk</strong>, <strong>Outfit</strong> und <strong>DM Sans</strong>. 
+        Die Schriftgrößen sind fließend (fluid size) über `clamp()` geregelt, um auf allen Geräten optimale Proportionen zu garantieren.
+      </p>
+
+      <div class="ds-type-item">
+        <div class="ds-type-info">
+          <div class="ds-type-label">Display XL Header</div>
+          <div class="ds-type-details">clamp(3.25rem, 11vw, 7rem)</div>
+          <div class="ds-type-details">font-family: var(--font-display)</div>
+          <div class="ds-type-details">font-weight: 700 / Bold</div>
+        </div>
+        <div class="ds-type-preview">
+          <h1 class="display-xl" style="margin:0;">Jakow<br><span class="highlight-brutal">Smirin</span></h1>
+        </div>
+      </div>
+
+      <div class="ds-type-item">
+        <div class="ds-type-info">
+          <div class="ds-type-label">Display LG Header</div>
+          <div class="ds-type-details">clamp(2.25rem, 6vw, 4rem)</div>
+          <div class="ds-type-details">font-family: var(--font-display)</div>
+          <div class="ds-type-details">font-weight: 700 / Bold</div>
+        </div>
+        <div class="ds-type-preview">
+          <h2 class="display-lg" style="margin:0;">Neugier, die <span class="highlight-brutal">ansteckt</span></h2>
+        </div>
+      </div>
+
+      <div class="ds-type-item">
+        <div class="ds-type-info">
+          <div class="ds-type-label">Lead Text (Subhead)</div>
+          <div class="ds-type-details">1.25rem / Line-Height: 1.6</div>
+          <div class="ds-type-details">font-family: var(--font-body)</div>
+          <div class="ds-type-details">font-weight: 500 / Medium</div>
+        </div>
+        <div class="ds-type-preview">
+          <p style="font-size: 1.25rem; font-weight: 500; color: var(--slate-800); margin: 0; line-height:1.6;">
+            Fast unendliche Neugier treibt mich an — von Gaming & Technologie bis japanische Kultur & Astronomie.
+          </p>
+        </div>
+      </div>
+
+      <div class="ds-type-item">
+        <div class="ds-type-info">
+          <div class="ds-type-label">Body Text (Standard)</div>
+          <div class="ds-type-details">1.06rem / Line-Height: 1.65</div>
+          <div class="ds-type-details">font-family: var(--font-body)</div>
+          <div class="ds-type-details">font-weight: 400 / Normal</div>
+        </div>
+        <div class="ds-type-preview">
+          <p style="font-size: 1.0625rem; line-height: 1.65; color: var(--slate-800); margin: 0;">
+            Als offenherziger, empathischer Mensch arbeite ich gern mit unterschiedlichen Persönlichkeiten zusammen. Meine Passion: Menschen Tools zeigen, mit denen sie sofort loslegen können.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Buttons -->
+    <section id="buttons" class="ds-section">
+      <h2 class="ds-section-title">4. Buttons (Schaltflächen)</h2>
+      <p class="ds-section-desc">
+        Buttons zeichnen sich durch harte schwarze Rahmen (`3px solid var(--ink)`) und charakteristische Brutalist-Offset-Schatten aus. 
+        Bei Hover bewegen sich Buttons leicht nach links-oben, während der Schatten scheinbar wächst.
+      </p>
+
+      <!-- Button Primary -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Button - Primary / Hauptaktion</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <a href="#" class="btn btn-primary" onclick="event.preventDefault()">Playground testen</a>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;a href="#" class="btn btn-primary"&gt;Playground testen&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Button Ghost -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Button - Ghost / Sekundäraktion</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <a href="#" class="btn btn-ghost" onclick="event.preventDefault()">Kontakt aufnehmen</a>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;a href="#" class="btn btn-ghost"&gt;Kontakt aufnehmen&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Cards -->
+    <section id="cards" class="ds-section">
+      <h2 class="ds-section-title">5. Karten & Panels</h2>
+      <p class="ds-section-desc">
+        Karten werden genutzt, um Informationen strukturiert und greifbar zu bündeln. 
+        Sie reagieren interaktiv auf Hover-Events und vergrößern den Schattenwurf, was einen physischen Drückeffekt vermittelt.
+      </p>
+
+      <!-- Standard Card -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Standard Content-Card</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <article class="card">
+            <div class="card-icon">🎓</div>
+            <h3>KI-Bildung & Workshops</h3>
+            <p>Programme und Events im STARTPLATZ AI HUB — von Expert Talks bis Webinaren.</p>
+          </article>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;article class="card"&gt;
+  &lt;div class="card-icon"&gt;🎓&lt;/div&gt;
+  &lt;h3&gt;KI-Bildung &amp; Workshops&lt;/h3&gt;
+  &lt;p&gt;Programme und Events im STARTPLATZ AI HUB — von Expert Talks bis Webinaren.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Stat Card -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Statistik-Karte (Standard & Accent)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <div class="stat-card">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Jahre KI-Hub Leadership</span>
+          </div>
+          <div class="stat-card accent">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Tools zum Entdecken</span>
+          </div>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;!-- Standard Stat Card --&gt;
+&lt;div class="stat-card"&gt;
+  &lt;span class="stat-num"&gt;4+&lt;/span&gt;
+  &lt;span class="stat-label"&gt;Jahre KI-Hub Leadership&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Accent Stat Card (Branding Blue) --&gt;
+&lt;div class="stat-card accent"&gt;
+  &lt;span class="stat-num"&gt;∞&lt;/span&gt;
+  &lt;span class="stat-label"&gt;Tools zum Entdecken&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Badges -->
+    <section id="badges" class="ds-section">
+      <h2 class="ds-section-title">6. Badges & Sticker</h2>
+      <p class="ds-section-desc">
+        Für Kategorisierungen, Schlagwörter (Tags) oder Eyecatcher nutzen wir verschiedene Formen von Brutalist Badges.
+      </p>
+
+      <!-- Brutal Sticker -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Brutal Sticker (Eyecatcher)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <p class="eyebrow brutal-sticker">Idea Machine & Problem Solver</p>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;p class="eyebrow brutal-sticker"&gt;Idea Machine &amp; Problem Solver&lt;/p&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Skill Pill -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Brutalist Skill Pills (Feste Schlagwörter)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <span class="skill-pill">Anthropic Claude</span>
+          <span class="skill-pill">n8n Workflows</span>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;span class="skill-pill"&gt;Anthropic Claude&lt;/span&gt;
+&lt;span class="skill-pill"&gt;n8n Workflows&lt;/span&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Hero Badges -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Subtile Hero Badges (Soft Shadow)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <div class="hero-badges-preview">
+            <span class="hero-badge-item">AIOps</span>
+            <span class="hero-badge-item">LangChain</span>
+          </div>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;div class="hero-badges"&gt;
+  &lt;span&gt;AIOps&lt;/span&gt;
+  &lt;span&gt;LangChain&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Forms -->
+    <section id="forms" class="ds-section">
+      <h2 class="ds-section-title">7. Formularelemente</h2>
+      <p class="ds-section-desc">
+        Die Eingabefelder haben weiche Radien (`12px`) und fokussieren sich durch einen sanften Farbwechsel des Rahmens zum Branding-Blau hin.
+      </p>
+
+      <!-- Input Text & Textarea -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Eingabefelder (Input & Textarea)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview" style="flex-direction: column; align-items: stretch;">
+          <div class="form-group-demo" style="margin: 0 auto;">
+            <label for="topic-demo">Thema eintragen</label>
+            <input type="text" id="topic-demo" class="input-text-demo" placeholder="z.B. KI im Marketing" />
+          </div>
+          <div class="form-group-demo" style="margin: 0 auto; margin-top: 1rem;">
+            <label for="text-demo">Ausgangstext</label>
+            <textarea id="text-demo" class="textarea-demo" rows="4" placeholder="Schreibe hier etwas hinein..."></textarea>
+          </div>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;div class="form-group"&gt;
+  &lt;label for="topic"&gt;Thema eintragen&lt;/label&gt;
+  &lt;input type="text" id="topic" placeholder="z.B. KI im Marketing" /&gt;
+&lt;/div&gt;
+
+&lt;div class="form-group"&gt;
+  &lt;label for="text-input"&gt;Ausgangstext&lt;/label&gt;
+  &lt;textarea id="text-input" rows="4" placeholder="Schreibe hier etwas..."&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Range Slider -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Schieberegler (Range Input)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <div class="form-group-demo">
+            <label for="range-demo">Kürzungsgrad</label>
+            <div>
+              <input type="range" id="range-demo" class="range-demo" min="0" max="100" value="40" oninput="document.getElementById('range-val-lbl').textContent = this.value + '%'" />
+              <span id="range-val-lbl" class="range-val-demo">40%</span>
+            </div>
+          </div>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;label for="summarize-ratio"&gt;Kürzungsgrad&lt;/label&gt;
+&lt;input type="range" id="summarize-ratio" min="0" max="100" value="40" /&gt;
+&lt;span class="range-value"&gt;40%&lt;/span&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Spezifische Komponenten -->
+    <section id="specific" class="ds-section">
+      <h2 class="ds-section-title">8. Sonder- & Interaktionsmodule</h2>
+      <p class="ds-section-desc">
+        Spezifische, wiederkehrende Module aus dem Portfolio, wie die Navigationsleiste, die Karrierestationen (Timeline) und interaktive n8n-Workflow Knoten.
+      </p>
+
+      <!-- Navigation Header Mock -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Header-Leiste (Nav-Bar Mock)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <div class="header-bar-mock">
+            <div class="logo-box-mock">JS</div>
+            <nav class="nav-links-mock">
+              <a href="#" class="nav-link-mock active" onclick="event.preventDefault()">Über mich</a>
+              <a href="#" class="nav-link-mock" onclick="event.preventDefault()">Expertise</a>
+              <a href="#" class="nav-link-mock" onclick="event.preventDefault()">Playground</a>
+            </nav>
+            <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="event.preventDefault()">Playground →</a>
+          </div>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;header class="site-header"&gt;
+  &lt;div class="header-bar"&gt;
+    &lt;a href="#hero" class="logo-brutal"&gt;
+      &lt;span class="logo-box"&gt;JS&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;nav class="nav nav-brutal"&gt;
+      &lt;a href="#about" class="nav-link"&gt;Über mich&lt;/a&gt;
+      &lt;a href="#expertise" class="nav-link"&gt;Expertise&lt;/a&gt;
+      &lt;a href="#playground" class="nav-link"&gt;Playground&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;a href="#playground" class="header-cta"&gt;Playground →&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Timeline Component -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Zeitstrahl (Career Timeline)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview">
+          <ol class="timeline-mock">
+            <li>
+              <time>2024 – heute</time>
+              <h4>CEO, STARTPLATZ AI HUB</h4>
+              <p>Zentraler Hub für KI-Bildung in Düsseldorf — Projekte, Partnerschaften, deutsche KI-Kompetenz.</p>
+            </li>
+            <li>
+              <time>2023 – 2024</time>
+              <h4>Project Manager AI-Hub</h4>
+              <p>Innovation, Expert Talks, Integration generativer KI für Startups und Unternehmen.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;ol class="timeline"&gt;
+  &lt;li&gt;
+    &lt;time&gt;2024 – heute&lt;/time&gt;
+    &lt;h4&gt;CEO, STARTPLATZ AI HUB&lt;/h4&gt;
+    &lt;p&gt;Zentraler Hub für KI-Bildung in Düsseldorf.&lt;/p&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;time&gt;2023 – 2024&lt;/time&gt;
+    &lt;h4&gt;Project Manager AI-Hub&lt;/h4&gt;
+    &lt;p&gt;Innovation und Integration generativer KI.&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+        </div>
+      </div>
+
+      <!-- Workflow Nodes -->
+      <div class="ds-playground-card">
+        <div class="ds-playground-header">
+          <span class="ds-playground-title">Workflow Bausteine (n8n Simulation)</span>
+          <div class="ds-playground-actions">
+            <button class="ds-doc-btn" onclick="toggleContext(this)">Context: Light</button>
+            <button class="ds-doc-btn" onclick="toggleCode(this)">Code</button>
+            <button class="ds-doc-btn" onclick="copyCode(this)">Code kopieren</button>
+          </div>
+        </div>
+        <div class="ds-playground-preview" style="flex-direction: column;">
+          <div class="workflow-nodes-mock">
+            <button class="wf-node-mock active" data-mock-msg="trigger">⚡ Trigger</button>
+            <span class="wf-arrow-mock">→</span>
+            <button class="wf-node-mock" data-mock-msg="ai">🤖 KI-Schritt</button>
+            <span class="wf-arrow-mock">→</span>
+            <button class="wf-node-mock" data-mock-msg="action">📤 Aktion</button>
+          </div>
+          <div id="wf-out-mock" class="wf-output-box">
+            Trigger: z.B. neue E-Mail, Formular oder Schedule — startet den Flow automatisch.
+          </div>
+        </div>
+        <div class="ds-playground-code">
+          <pre><code>&lt;div class="workflow-nodes"&gt;
+  &lt;button class="wf-node" data-node="trigger"&gt;⚡ Trigger&lt;/button&gt;
+  &lt;span class="wf-arrow"&gt;→&lt;/span&gt;
+  &lt;button class="wf-node" data-node="ai"&gt;🤖 KI-Schritt&lt;/button&gt;
+  &lt;span class="wf-arrow"&gt;→&lt;/span&gt;
+  &lt;button class="wf-node" data-node="action"&gt;📤 Aktion&lt;/button&gt;
+&lt;/div&gt;
+&lt;output class="demo-output" id="workflow-output"&gt;Wähle einen Baustein…&lt;/output&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Contrast Checker -->
+    <section id="contrast" class="ds-section">
+      <h2 class="ds-section-title">9. Farbhierarchie & Kontrast-Prüfer</h2>
+      <p class="ds-section-desc">
+        Gutes Design ist barrierefrei. Dieses Tool berechnet das Kontrastverhältnis zweier Farben und verifiziert die Konformität nach <strong>WCAG 2.1</strong> (AA / AAA Standards). 
+        Du kannst Hex-Farben eingeben oder die CSS-Variablen deines Designs (z. B. <code>var(--blue-600)</code> oder <code>var(--ink)</code>) eintragen.
+      </p>
+
+      <div class="ds-contrast-box">
+        <div class="ds-contrast-inputs">
+          <div class="ds-contrast-field">
+            <label for="ctrl-bg">Hintergrundfarbe (Background)</label>
+            <div class="ds-contrast-select-row">
+              <input type="text" id="ctrl-bg" class="ds-contrast-input" value="var(--slate-50)" oninput="evaluateContrast()" />
+              <input type="color" id="picker-bg" class="ds-contrast-picker" value="#f8fafc" oninput="syncPickerToText('picker-bg', 'ctrl-bg')" />
+            </div>
+            <div class="ds-contrast-swatch-list">
+              <span class="ds-contrast-preset" style="background:#f8fafc" title="var(--slate-50)" onclick="applyPreset('ctrl-bg', 'picker-bg', 'var(--slate-50)')"></span>
+              <span class="ds-contrast-preset" style="background:#ffffff" title="var(--white)" onclick="applyPreset('ctrl-bg', 'picker-bg', 'var(--white)')"></span>
+              <span class="ds-contrast-preset" style="background:#fde047" title="var(--yellow-300)" onclick="applyPreset('ctrl-bg', 'picker-bg', 'var(--yellow-300)')"></span>
+              <span class="ds-contrast-preset" style="background:#0f172a" title="var(--slate-900)" onclick="applyPreset('ctrl-bg', 'picker-bg', 'var(--slate-900)')"></span>
+            </div>
+          </div>
+
+          <div class="ds-contrast-field">
+            <label for="ctrl-text">Textfarbe (Foreground)</label>
+            <div class="ds-contrast-select-row">
+              <input type="text" id="ctrl-text" class="ds-contrast-input" value="var(--slate-800)" oninput="evaluateContrast()" />
+              <input type="color" id="picker-text" class="ds-contrast-picker" value="#1e293b" oninput="syncPickerToText('picker-text', 'ctrl-text')" />
+            </div>
+            <div class="ds-contrast-swatch-list">
+              <span class="ds-contrast-preset" style="background:#1e293b" title="var(--slate-800)" onclick="applyPreset('ctrl-text', 'picker-text', 'var(--slate-800)')"></span>
+              <span class="ds-contrast-preset" style="background:#2563eb" title="var(--blue-600)" onclick="applyPreset('ctrl-text', 'picker-text', 'var(--blue-600)')"></span>
+              <span class="ds-contrast-preset" style="background:#0f172a" title="var(--ink)" onclick="applyPreset('ctrl-text', 'picker-text', 'var(--ink)')"></span>
+              <span class="ds-contrast-preset" style="background:#ffffff" title="var(--white)" onclick="applyPreset('ctrl-text', 'picker-text', 'var(--white)')"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-contrast-results">
+          <div id="contrast-preview" class="ds-contrast-preview-panel">
+            <span class="ds-contrast-preview-text-lg">Großer Text (z.B. Titel)</span>
+            <span class="ds-contrast-preview-text-sm">Kleiner Text (z.B. Fließtext)</span>
+          </div>
+
+          <div class="ds-contrast-metrics">
+            <div>
+              <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Verhältnis</div>
+              <div id="contrast-val-ratio" class="ds-contrast-ratio-number">0.0 : 1</div>
+            </div>
+            <div class="ds-contrast-verdicts">
+              <div id="verdict-aa-normal" class="ds-verdict">Normaler Text (AA): <span>Prüfe...</span></div>
+              <div id="verdict-aa-large" class="ds-verdict">Großer Text (AA): <span>Prüfe...</span></div>
+              <div id="verdict-aaa-normal" class="ds-verdict">Normaler Text (AAA): <span>Prüfe...</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="ds-toast" class="ds-toast">Kopiert!</div>
+
+  <!-- Interactive Logic -->
+  <script>
+    // Clip board text copying
+    function copyText(text, message) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(message || "Kopiert!");
+      }).catch(err => {
+        console.error("Copy failed", err);
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("ds-toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    // Navigation Active Class Switch
+    const sections = document.querySelectorAll(".ds-section");
+    const navLinks = document.querySelectorAll(".ds-nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 120)) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.dataset.target === current) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // Toggle Preview Context (Light/Dark mode simulated)
+    function toggleContext(btn) {
+      const preview = btn.closest(".ds-playground-card").querySelector(".ds-playground-preview");
+      const isDark = preview.classList.toggle("dark-context");
+      btn.textContent = isDark ? "Context: Dark" : "Context: Light";
+    }
+
+    // Toggle Source Code Box
+    function toggleCode(btn) {
+      const codeBlock = btn.closest(".ds-playground-card").querySelector(".ds-playground-code");
+      const isOpen = codeBlock.classList.toggle("open");
+      btn.textContent = isOpen ? "Schließen" : "Code";
+    }
+
+    // Copy Component Code directly
+    function copyCode(btn) {
+      const code = btn.closest(".ds-playground-card").querySelector(".ds-playground-code pre code").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.classList.add("copy-active");
+        btn.textContent = "Kopiert!";
+        setTimeout(() => {
+          btn.classList.remove("copy-active");
+          btn.textContent = "Code kopieren";
+        }, 1500);
+      });
+    }
+
+    // Workflow Mock Switcher
+    const wfNodeMocks = document.querySelectorAll(".wf-node-mock");
+    const wfOutMock = document.getElementById("wf-out-mock");
+    const wfMessagesMock = {
+      trigger: "Trigger: z.B. neue E-Mail, Formular oder Schedule — startet den Flow automatisch.",
+      ai: "KI-Schritt: Claude analysiert den Inhalt, extrahiert Felder oder schreibt eine Antwort.",
+      action: "Aktion: Ergebnis nach Slack, CRM oder Google Sheet — ohne Copy-Paste."
+    };
+
+    wfNodeMocks.forEach(btn => {
+      btn.addEventListener("click", () => {
+        wfNodeMocks.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const key = btn.dataset.mockMsg;
+        wfOutMock.textContent = wfMessagesMock[key] || "";
+      });
+    });
+
+    // ==========================================
+    // 4. WCAG CONTRAST CHECKER MATHEMATICS
+    // ==========================================
+    
+    // Resolve Hex Code from color input value (supports HEX and var(--xxx))
+    function resolveColorValue(val) {
+      val = val.trim();
+      if (val.startsWith("var(")) {
+        const varName = val.substring(4, val.length - 1).trim();
+        const computed = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+        if (computed) return computed;
+      }
+      return val;
+    }
+
+    // Convert hex to rgb
+    function hexToRgb(hex) {
+      let clean = hex.replace(/^#/, '');
+      if (clean.length === 3) {
+        clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+      }
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    // Relative Luminance calculation based on WCAG Formula
+    function getLuminance(colorVal) {
+      let resolved = resolveColorValue(colorVal);
+      if (!resolved.startsWith("#")) {
+        // Fallback if not a hex color
+        if (resolved === "white") resolved = "#ffffff";
+        else if (resolved === "black") resolved = "#000000";
+        else return 1; // Default
+      }
+      
+      const rgb = hexToRgb(resolved);
+      const parts = [rgb.r / 255, rgb.g / 255, rgb.b / 255].map(v => {
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return parts[0] * 0.2126 + parts[1] * 0.7152 + parts[2] * 0.0722;
+    }
+
+    function calculateRatio(color1, color2) {
+      const lum1 = getLuminance(color1);
+      const lum2 = getLuminance(color2);
+      const brightest = Math.max(lum1, lum2);
+      const darkest = Math.min(lum1, lum2);
+      return (brightest + 0.05) / (darkest + 0.05);
+    }
+
+    // Sync input color picker with text inputs
+    function syncPickerToText(pickerId, textId) {
+      const picker = document.getElementById(pickerId);
+      const text = document.getElementById(textId);
+      text.value = picker.value;
+      evaluateContrast();
+    }
+
+    // Presets Click Handler
+    function applyPreset(textId, pickerId, value) {
+      const text = document.getElementById(textId);
+      const picker = document.getElementById(pickerId);
+      text.value = value;
+      
+      // Resolve value and set picker
+      const resolved = resolveColorValue(value);
+      if (resolved.startsWith("#")) {
+        picker.value = resolved;
+      }
+      evaluateContrast();
+    }
+
+    // Perform verification checks
+    function evaluateContrast() {
+      const bgVal = document.getElementById("ctrl-bg").value;
+      const textVal = document.getElementById("ctrl-text").value;
+      
+      const resolvedBg = resolveColorValue(bgVal);
+      const resolvedText = resolveColorValue(textVal);
+
+      // Render previews
+      const preview = document.getElementById("contrast-preview");
+      preview.style.backgroundColor = resolvedBg;
+      preview.style.color = resolvedText;
+
+      const ratio = calculateRatio(resolvedBg, resolvedText);
+      document.getElementById("contrast-val-ratio").textContent = ratio.toFixed(2) + " : 1";
+
+      // WCAG standards:
+      // Normal Text: AA >= 4.5, AAA >= 7.0
+      // Large Text (>18pt or >14pt bold): AA >= 3.0, AAA >= 4.5
+      
+      const aaNormal = ratio >= 4.5;
+      const aaLarge = ratio >= 3.0;
+      const aaaNormal = ratio >= 7.0;
+
+      updateVerdict("verdict-aa-normal", aaNormal, "AA Normaler Text");
+      updateVerdict("verdict-aa-large", aaLarge, "AA Großer Text");
+      updateVerdict("verdict-aaa-normal", aaaNormal, "AAA Normaler Text");
+    }
+
+    function updateVerdict(elementId, passed, labelText) {
+      const el = document.getElementById(elementId);
+      if (passed) {
+        el.className = "ds-verdict ds-verdict-pass";
+        el.innerHTML = `✓ ${labelText}: Pass`;
+      } else {
+        el.className = "ds-verdict ds-verdict-fail";
+        el.innerHTML = `✗ ${labelText}: Fail`;
+      }
+    }
+
+    // Init Contrast Checker
+    evaluateContrast();
+  </script>
+</body>
+</html>

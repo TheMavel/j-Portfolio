@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jakow Smirin – KI-Berater & Lehrer. Tools zeigen, KI verständlich machen, Playground zum Ausprobieren." />
+  <title>Jakow Smirin | KI-Berater & Lehrer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="parallax-bg" aria-hidden="true">
+    <svg class="topo-map" id="topo-map" viewBox="0 0 1920 4000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="topo-stroke-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.15" />
+          <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.15" />
+        </linearGradient>
+        <linearGradient id="topo-stroke-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.1" />
+          <stop offset="50%" stop-color="#eab308" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+
+      <g class="topo-contours" fill="none">
+        <path class="topo-line" data-speed="0.8" d="M-80,320 C280,260 520,380 840,300 S1360,220 1680,340 S2100,420 2040,520" />
+        <path class="topo-line" data-speed="1" d="M-60,520 C320,480 580,620 900,540 S1420,460 1700,580 S2120,680 2040,780" />
+        <path class="topo-line" data-speed="1.1" d="M-40,720 C360,660 620,800 940,720 S1460,640 1720,760 S2140,860 2040,960" />
+        <path class="topo-line" data-speed="0.9" d="M-100,920 C300,860 560,1000 880,920 S1400,840 1660,960 S2080,1060 2040,1160" />
+        <path class="topo-line" data-speed="1.2" d="M-80,1120 C340,1060 600,1200 920,1120 S1440,1040 1700,1160 S2120,1260 2040,1360" />
+        <path class="topo-line" data-speed="1" d="M-60,1320 C380,1260 640,1400 960,1320 S1480,1240 1740,1360 S2160,1460 2040,1560" />
+        <path class="topo-line" data-speed="0.85" d="M-90,1520 C320,1460 580,1600 900,1520 S1420,1440 1680,1560 S2100,1660 2040,1760" />
+        <path class="topo-line" data-speed="1.15" d="M-70,1720 C360,1660 620,1800 940,1720 S1460,1640 1720,1760 S2140,1860 2040,1960" />
+        <path class="topo-line" data-speed="0.95" d="M-50,1920 C400,1860 660,2000 980,1920 S1500,1840 1760,1960 S2180,2060 2040,2160" />
+        <path class="topo-line" data-speed="1.05" d="M-80,2120 C340,2060 600,2200 920,2120 S1440,2040 1700,2160 S2120,2260 2040,2360" />
+        <path class="topo-line" data-speed="1" d="M-60,2320 C380,2260 640,2400 960,2320 S1480,2240 1740,2360 S2160,2460 2040,2560" />
+        <path class="topo-line" data-speed="0.9" d="M-100,2520 C300,2460 560,2600 880,2520 S1400,2440 1660,2560 S2080,2660 2040,2760" />
+        <path class="topo-line" data-speed="1.1" d="M-40,2720 C360,2660 620,2800 940,2720 S1460,2640 1720,2760 S2140,2860 2040,2960" />
+        <path class="topo-line" data-speed="1" d="M-70,2920 C380,2860 640,3000 960,2920 S1480,2840 1740,2960 S2160,3060 2040,3160" />
+        <path class="topo-line" data-speed="0.88" d="M-90,3120 C320,3060 580,3200 900,3120 S1420,3040 1680,3160 S2100,3260 2040,3360" />
+        <path class="topo-line" data-speed="1.12" d="M-50,3320 C400,3260 660,3400 980,3320 S1500,3240 1760,3360 S2180,3460 2040,3560" />
+        <path class="topo-line" data-speed="1" d="M-80,3520 C340,3460 600,3600 920,3520 S1440,3440 1700,3560 S2120,3660 2040,3760" />
+      </g>
+
+      <g class="topo-flows" fill="none">
+        <path id="flow-main" class="topo-flow" data-speed="1.3"
+          d="M120,180 C420,120 680,280 980,220 S1480,160 1780,380 S1920,620 1680,920 S1200,1280 1080,1680 S920,2280 1280,2680 S1680,3080 1420,3480 S1000,3820 1520,3980" />
+        <path id="flow-secondary" class="topo-flow topo-flow-alt" data-speed="1"
+          d="M1820,120 C1520,200 1280,380 1080,520 S720,780 880,1080 S1120,1480 760,1780 S420,2180 680,2580 S980,2980 620,3380" />
+        <path id="flow-tertiary" class="topo-flow topo-flow-light" data-speed="0.7"
+          d="M960,80 C860,320 1060,560 960,800 S820,1120 1020,1360 S1140,1680 900,1920 S740,2240 1040,2560 S1180,2880 880,3200" />
+      </g>
+
+      <g class="topo-runners">
+        <g class="topo-runner" data-path="flow-main">
+          <polygon class="runner-shape" points="0,-7 14,0 0,7" />
+        </g>
+        <g class="topo-runner topo-runner-alt" data-path="flow-secondary">
+          <polygon class="runner-shape" points="0,-6 12,0 0,6" />
+        </g>
+        <g class="topo-runner topo-runner-light" data-path="flow-tertiary">
+          <circle class="runner-dot" r="5" cx="0" cy="0" />
+        </g>
+      </g>
+    </svg>
+
+    <div class="orb orb-1" data-depth="0.15"></div>
+    <div class="orb orb-2" data-depth="0.25"></div>
+    <div class="orb orb-3" data-depth="0.35"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="#hero" class="logo-brutal" aria-label="Startseite">
+        <span class="logo-box">JS</span>
+      </a>
+      <nav class="nav nav-brutal" aria-label="Hauptnavigation">
+        <a href="#about" class="nav-link">Über mich</a>
+        <a href="#expertise" class="nav-link">Expertise</a>
+        <a href="#playground" class="nav-link">Playground</a>
+        <a href="#contact" class="nav-link">Kontakt</a>
+      </nav>
+      <a href="#playground" class="header-cta">Playground →</a>
+      <button class="nav-toggle nav-toggle-brutal" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content parallax-layer" data-depth="0.08">
+        <p class="eyebrow brutal-sticker">Idea Machine & Problem Solver</p>
+        <h1 class="display-xl">Jakow<br /><span class="highlight-brutal">Smirin</span></h1>
+        <p class="hero-role">KI-Berater & Lehrer</p>
+        <p class="hero-tagline">Ich zeige Menschen Tools, die Arbeit leichter und Ideen größer machen — aus Düsseldorf, für Teams, die wirklich loslegen wollen.</p>
+        <div class="hero-cta">
+          <a href="#playground" class="btn btn-primary">Playground testen</a>
+          <a href="#contact" class="btn btn-ghost">Kontakt aufnehmen</a>
+        </div>
+        <div class="hero-badges">
+          <span>AIOps</span>
+          <span>LangChain</span>
+          <span>Claude</span>
+          <span>n8n</span>
+        </div>
+      </div>
+      <div class="hero-visual parallax-layer" data-depth="0.18">
+        <figure class="hero-portrait">
+          <div class="portrait-frame">
+            <img
+              src="assets/profil-jakow.png"
+              alt="Jakow Smirin, KI-Berater und Lehrer"
+              width="520"
+              height="520"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="portrait-badge brutal-sticker">CEO · STARTPLATZ AI HUB</figcaption>
+        </figure>
+      </div>
+      <div class="scroll-hint parallax-layer" data-depth="0.05">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-inner">
+        <p class="section-label brutal-sticker parallax-layer" data-depth="0.06">Über mich</p>
+        <div class="about-grid">
+          <div class="about-text parallax-layer" data-depth="0.1">
+            <h2 class="display-lg">Neugier, die <span class="highlight-brutal">ansteckt</span></h2>
+            <p class="lead">Fast unendliche Neugier treibt mich an — von Gaming & Technologie bis japanische Kultur & Astronomie. Ich hinterfrage den Status quo und meistere Herausforderungen kreativ, egal wie unmöglich sie zuerst wirken.</p>
+            <p>Als offenherziger, empathischer Mensch arbeite ich gern mit unterschiedlichen Persönlichkeiten zusammen. Meine Passion: <strong>Menschen Tools zeigen</strong>, mit denen sie sofort loslegen können.</p>
+            <blockquote>
+              „Together, we shape technology that serves the common good.“
+            </blockquote>
+          </div>
+          <div class="about-stats parallax-layer" data-depth="0.14">
+            <div class="stat-card">
+              <span class="stat-num">4+</span>
+              <span class="stat-label">Jahre KI-Hub Leadership</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">3</span>
+              <span class="stat-label">Sprachen auf Profi-Niveau</span>
+            </div>
+            <div class="stat-card accent">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Tools zum Entdecken</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section expertise" id="expertise">
+      <div class="section-inner">
+        <p class="section-label brutal-sticker parallax-layer" data-depth="0.06">Expertise</p>
+        <h2 class="section-title display-lg parallax-layer" data-depth="0.08">Was ich <span class="highlight-brutal">mitbringe</span></h2>
+        <div class="cards-grid">
+          <article class="card parallax-layer" data-depth="0.1">
+            <div class="card-icon">🎓</div>
+            <h3>KI-Bildung & Workshops</h3>
+            <p>Programme und Events im STARTPLATZ AI HUB — von Expert Talks bis Webinaren für die nächste Generation von KI-Expert:innen.</p>
+          </article>
+          <article class="card parallax-layer" data-depth="0.12">
+            <div class="card-icon">🔧</div>
+            <h3>Integration & Beratung</h3>
+            <p>AI-Anwendungen in Unternehmen einführen: n8n-Workflows, LangChain, Claude — pragmatisch und messbar.</p>
+          </article>
+          <article class="card parallax-layer" data-depth="0.14">
+            <div class="card-icon">🚀</div>
+            <h3>Projekt & Community</h3>
+            <p>Teams aufbauen, Partnerschaften mit Bildung & Industrie — Kultur aus Kollaboration, Kreativität und Transparenz.</p>
+          </article>
+        </div>
+        <div class="skills-row parallax-layer" data-depth="0.1">
+          <span class="skill-pill">n8n</span>
+          <span class="skill-pill">Anthropic Claude</span>
+          <span class="skill-pill">LangChain</span>
+          <span class="skill-pill">AIOps</span>
+          <span class="skill-pill">Generative AI</span>
+          <span class="skill-pill">Digital Media</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section">
+      <div class="section-inner">
+        <p class="section-label brutal-sticker parallax-layer" data-depth="0.06">Karriere</p>
+        <h2 class="section-title display-lg parallax-layer" data-depth="0.08">Ausgewählte <span class="highlight-brutal">Stationen</span></h2>
+        <ol class="timeline parallax-layer" data-depth="0.1">
+          <li>
+            <time>2024 – heute</time>
+            <h4>CEO, STARTPLATZ AI HUB</h4>
+            <p>Zentraler Hub für KI-Bildung in Düsseldorf — Projekte, Partnerschaften, deutsche KI-Kompetenz.</p>
+          </li>
+          <li>
+            <time>2023 – 2024</time>
+            <h4>Project Manager AI-Hub</h4>
+            <p>Innovation, Expert Talks, Integration generativer KI für Startups und Unternehmen.</p>
+          </li>
+          <li>
+            <time>2016 – 2019</time>
+            <h4>Universität Duisburg-Essen</h4>
+            <p>Digitale Kommunikation und Medien/Multimedien.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section playground" id="playground">
+      <div class="section-inner">
+        <p class="section-label brutal-sticker parallax-layer" data-depth="0.06">Playground</p>
+        <h2 class="section-title display-lg parallax-layer" data-depth="0.08">KI-Tools <span class="highlight-brutal">ausprobieren</span></h2>
+        <p class="section-desc parallax-layer" data-depth="0.09">Keine Anmeldung nötig — kleine Demos, die zeigen, wie ich arbeite. Später kannst du hier echte APIs anbinden.</p>
+
+        <div class="playground-tabs parallax-layer" data-depth="0.1" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="prompt">Prompt Studio</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="summarize">Text-Kürzer</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="workflow">Workflow-Idee</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="tips">KI-Tipp</button>
+        </div>
+
+        <div class="playground-panels parallax-layer" data-depth="0.12">
+          <div class="panel active" id="panel-prompt" role="tabpanel">
+            <label for="prompt-topic">Worum geht es?</label>
+            <input type="text" id="prompt-topic" placeholder="z.B. Workshop für Einsteiger in n8n" />
+            <label for="prompt-audience">Zielgruppe</label>
+            <input type="text" id="prompt-audience" placeholder="z.B. Marketing-Team ohne Tech-Hintergrund" />
+            <button type="button" class="btn btn-primary" id="btn-generate-prompt">Prompt generieren</button>
+            <output class="demo-output" id="prompt-output" aria-live="polite"></output>
+          </div>
+
+          <div class="panel" id="panel-summarize" role="tabpanel" hidden>
+            <label for="summarize-input">Langer Text</label>
+            <textarea id="summarize-input" rows="6" placeholder="Füge hier einen Text ein — die Demo kürzt ihn regelbasiert (ohne Cloud-API)."></textarea>
+            <label for="summarize-ratio">Kürzungsgrad</label>
+            <input type="range" id="summarize-ratio" min="20" max="80" value="40" />
+            <span class="range-value" id="ratio-label">40%</span>
+            <button type="button" class="btn btn-primary" id="btn-summarize">Kürzen</button>
+            <output class="demo-output" id="summarize-output" aria-live="polite"></output>
+          </div>
+
+          <div class="panel" id="panel-workflow" role="tabpanel" hidden>
+            <p class="panel-hint">Klicke die Bausteine — eine einfache Automatisierungs-Idee entsteht.</p>
+            <div class="workflow-nodes">
+              <button type="button" class="wf-node" data-node="trigger">⚡ Trigger</button>
+              <span class="wf-arrow">→</span>
+              <button type="button" class="wf-node" data-node="ai">🤖 KI-Schritt</button>
+              <span class="wf-arrow">→</span>
+              <button type="button" class="wf-node" data-node="action">📤 Aktion</button>
+            </div>
+            <output class="demo-output" id="workflow-output" aria-live="polite">Wähle einen Baustein…</output>
+          </div>
+
+          <div class="panel" id="panel-tips" role="tabpanel" hidden>
+            <div class="tip-card" id="tip-display">
+              <p class="tip-text">Klicke auf „Neuer Tipp“ — kurze Insights aus meiner KI-Praxis.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-new-tip">Neuer Tipp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-inner contact-inner parallax-layer" data-depth="0.1">
+        <h2 class="display-lg">Lass uns <span class="highlight-brutal">sprechen</span></h2>
+        <p>Workshop, Beratung oder ein Tool, das dein Team braucht — schreib mir.</p>
+        <div class="contact-links">
+          <a href="mailto:wbk2020@gmail.com" class="contact-link">
+            <span class="contact-icon">✉</span>
+            wbk2020@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/jakow-smirin-b75373173" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-icon">in</span>
+            LinkedIn
+          </a>
+        </div>
+        <p class="contact-location">📍 Düsseldorf, Nordrhein-Westfalen</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Jakow Smirin · KI-Berater & Lehrer</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
