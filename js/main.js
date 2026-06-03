@@ -314,14 +314,22 @@ Ton: klar, motivierend, ohne Buzzword-Bingo. Sprache: Deutsch.`;
   });
 
   // —— Waitlist Newsletter form & storage ——
-  const WEBHOOK_URL = ""; // Füge hier deine n8n Webhook URL ein!
+  const SUPABASE_URL = ""; // Trage hier deine Supabase-Projekt-URL ein (z. B. https://xxxx.supabase.co)
+  const SUPABASE_ANON_KEY = ""; // Trage hier deinen Supabase Public Anon Key ein
+  const WEBHOOK_URL = ""; // Optional: n8n Webhook URL
+
+  // Supabase Client initialisieren
+  let supabase = null;
+  if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof window.supabase !== "undefined") {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
 
   const waitlistForm = document.getElementById("waitlist-form");
   const waitlistEmail = document.getElementById("waitlist-email");
   const waitlistFeedback = document.getElementById("waitlist-feedback");
   const adminTrigger = document.getElementById("waitlist-admin-trigger");
 
-  waitlistForm?.addEventListener("submit", (e) => {
+  waitlistForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = waitlistEmail.value.trim();
     if (!email) return;
@@ -329,39 +337,70 @@ Ton: klar, motivierend, ohne Buzzword-Bingo. Sprache: Deutsch.`;
     waitlistFeedback.textContent = "";
     waitlistFeedback.className = "form-feedback";
 
-    // 1. Get current list from localStorage
-    let list = [];
-    try {
-      list = JSON.parse(localStorage.getItem("newsletter_waitlist")) || [];
-    } catch (err) {
-      list = [];
+    const timestamp = new Date().toISOString();
+    const newEntry = { email, timestamp };
+
+    // A. Falls Supabase konfiguriert ist, in SQL-Datenbank schreiben
+    if (supabase) {
+      waitlistFeedback.textContent = "Eintragung läuft...";
+      waitlistFeedback.className = "form-feedback";
+
+      const { data, error } = await supabase
+        .from("waitlist")
+        .insert([{ email: email }]);
+
+      if (error) {
+        waitlistFeedback.textContent = "";
+        waitlistFeedback.className = "form-feedback error";
+        if (error.code === "23505") { // PostgreSQL Unique Constraint Error
+          waitlistFeedback.textContent = "Du bist bereits auf der Warteliste eingetragen!";
+        } else {
+          waitlistFeedback.textContent = `Datenbank-Fehler: ${error.message}`;
+        }
+        return;
+      }
+
+      // Queue-Nummer ermitteln (Anzahl Zeilen)
+      let queuePos = 128;
+      const { count, error: countError } = await supabase
+        .from("waitlist")
+        .select("*", { count: "exact", head: true });
+      
+      if (!countError && count !== null) {
+        queuePos = 127 + count;
+      }
+
+      waitlistFeedback.textContent = `Erfolgreich eingetragen! Du bist auf Platz #${queuePos} der SQL-Warteliste.`;
+      waitlistFeedback.className = "form-feedback success";
+      waitlistEmail.value = "";
+
+    } else {
+      // B. Fallback: Lokal im LocalStorage speichern (falls Supabase-Keys noch fehlen)
+      console.warn("Supabase ist nicht konfiguriert. Verwende localStorage als Fallback.");
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem("newsletter_waitlist")) || [];
+      } catch (err) {
+        list = [];
+      }
+
+      const exists = list.some(item => item.email.toLowerCase() === email.toLowerCase());
+      if (exists) {
+        waitlistFeedback.textContent = "Du bist bereits auf der Warteliste eingetragen!";
+        waitlistFeedback.classList.add("error");
+        return;
+      }
+
+      list.push(newEntry);
+      localStorage.setItem("newsletter_waitlist", JSON.stringify(list));
+
+      const queuePos = 127 + list.length;
+      waitlistFeedback.textContent = `Erfolgreich eingetragen (Lokal)! Du bist auf Platz #${queuePos}. (Bitte Supabase Keys in js/main.js eintragen!)`;
+      waitlistFeedback.classList.add("success");
+      waitlistEmail.value = "";
     }
 
-    // Check if email already registered
-    const exists = list.some(item => item.email.toLowerCase() === email.toLowerCase());
-    if (exists) {
-      waitlistFeedback.textContent = "Du bist bereits auf der Warteliste eingetragen!";
-      waitlistFeedback.classList.add("error");
-      return;
-    }
-
-    // Save to list
-    const newEntry = {
-      email: email,
-      timestamp: new Date().toISOString()
-    };
-    list.push(newEntry);
-    localStorage.setItem("newsletter_waitlist", JSON.stringify(list));
-
-    // Dynamic queue position (offset of 127 for a premium look)
-    const queuePos = 127 + list.length;
-
-    // Show success feedback
-    waitlistFeedback.textContent = `Erfolgreich eingetragen! Du bist auf Platz #${queuePos} der Warteliste.`;
-    waitlistFeedback.classList.add("success");
-    waitlistEmail.value = "";
-
-    // 2. Optional: Forward to webhook (e.g. n8n workflow)
+    // C. Optional: Webhook (z.B. n8n) triggern
     if (WEBHOOK_URL) {
       fetch(WEBHOOK_URL, {
         method: "POST",
@@ -386,6 +425,13 @@ Ton: klar, motivierend, ohne Buzzword-Bingo. Sprache: Deutsch.`;
   });
 
   function exportWaitlistToCSV() {
+    // Wenn Supabase aktiv ist, aus Datenschutz- und Sicherheitsgründen das Frontend-Scraping verhindern
+    if (supabase) {
+      alert("Sicherheits-Hinweis:\n\nUm die E-Mail-Adressen deiner Abonnenten vor Missbrauch zu schützen, ist das Herunterladen der SQL-Datenbank über das Frontend gesperrt.\n\nDu kannst die Liste jederzeit sicher als CSV aus deinem Supabase-Dashboard (unter 'Table Editor' -> Tabelle auswählen -> 'Export CSV') exportieren.");
+      return;
+    }
+
+    // Fallback: LocalStorage-Liste herunterladen
     let list = [];
     try {
       list = JSON.parse(localStorage.getItem("newsletter_waitlist")) || [];
@@ -394,21 +440,19 @@ Ton: klar, motivierend, ohne Buzzword-Bingo. Sprache: Deutsch.`;
     }
 
     if (list.length === 0) {
-      alert("Es sind noch keine E-Mail-Adressen auf der Warteliste registriert!");
+      alert("Es sind noch keine lokalen E-Mail-Adressen auf der Warteliste registriert!");
       return;
     }
 
-    // Build CSV content
     let csvContent = "data:text/csv;charset=utf-8,E-Mail,Eintragungsdatum\n";
     list.forEach(entry => {
       csvContent += `"${entry.email.replace(/"/g, '""')}","${entry.timestamp}"\n`;
     });
 
-    // Create download link
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `warteliste_newsletter_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute("download", `warteliste_newsletter_${new Date().toISOString().split("T")[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
