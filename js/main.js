@@ -314,8 +314,8 @@ Ton: klar, motivierend, ohne Buzzword-Bingo. Sprache: Deutsch.`;
   });
 
   // —— Waitlist Newsletter form & storage ——
-  const SUPABASE_URL = ""; // Trage hier deine Supabase-Projekt-URL ein (z. B. https://xxxx.supabase.co)
-  const SUPABASE_ANON_KEY = ""; // Trage hier deinen Supabase Public Anon Key ein
+  const SUPABASE_URL = "https://vfftsnmecqrbpjvqjads.supabase.co"; // Trage hier deine Supabase-Projekt-URL ein (z. B. https://xxxx.supabase.co)
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmZnRzbm1lY3FyYnBqdnFqYWRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0OTE5NjMsImV4cCI6MjA5NjA2Nzk2M30.vUQNwUs8WoZGKFb286AZxT8CZOmIdsITxKUf1YIix-8"; // Trage hier deinen Supabase Public Anon Key ein
   const WEBHOOK_URL = ""; // Optional: n8n Webhook URL
 
   // Supabase Client initialisieren
