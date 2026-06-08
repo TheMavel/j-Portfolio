@@ -313,148 +313,280 @@ Ton: klar, motivierend, ohne Buzzword-Bingo. Sprache: Deutsch.`;
     document.querySelector("#tip-display .tip-text").textContent = tips[tipIndex];
   });
 
-  // —— Waitlist Newsletter form & storage ——
-  const SUPABASE_URL = "https://vfftsnmecqrbpjvqjads.supabase.co"; // Trage hier deine Supabase-Projekt-URL ein (z. B. https://xxxx.supabase.co)
-  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmZnRzbm1lY3FyYnBqdnFqYWRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0OTE5NjMsImV4cCI6MjA5NjA2Nzk2M30.vUQNwUs8WoZGKFb286AZxT8CZOmIdsITxKUf1YIix-8"; // Trage hier deinen Supabase Public Anon Key ein
-  const WEBHOOK_URL = ""; // Optional: n8n Webhook URL
+  // —— Inquiry Form & Webhook Submission ——
+  const WEBHOOK_URL = "https://noahbenlamech.app.n8n.cloud/webhook-test/anfrage-forumla"; // Trage hier deine Webhook-URL ein (z. B. von n8n oder Make)
 
-  // Supabase Client initialisieren
-  let supabase = null;
-  if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof window.supabase !== "undefined") {
-    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  }
+  const inquiryForm = document.getElementById("inquiry-form");
+  const inquiryName = document.getElementById("inquiry-name");
+  const inquiryEmail = document.getElementById("inquiry-email");
+  const inquiryCompany = document.getElementById("inquiry-company");
+  const inquiryInterest = document.getElementById("inquiry-interest");
+  const inquiryFeedback = document.getElementById("inquiry-feedback");
+  const adminTrigger = document.getElementById("inquiry-admin-trigger");
 
-  const waitlistForm = document.getElementById("waitlist-form");
-  const waitlistEmail = document.getElementById("waitlist-email");
-  const waitlistFeedback = document.getElementById("waitlist-feedback");
-  const adminTrigger = document.getElementById("waitlist-admin-trigger");
-
-  waitlistForm?.addEventListener("submit", async (e) => {
+  inquiryForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = waitlistEmail.value.trim();
-    if (!email) return;
+    const name = inquiryName.value.trim();
+    const email = inquiryEmail.value.trim();
+    const company = inquiryCompany.value.trim();
+    const interest = inquiryInterest.value.trim();
 
-    waitlistFeedback.textContent = "";
-    waitlistFeedback.className = "form-feedback";
+    if (!name || !email || !interest) return;
+
+    inquiryFeedback.textContent = "Anfrage wird gesendet...";
+    inquiryFeedback.className = "form-feedback";
 
     const timestamp = new Date().toISOString();
-    const newEntry = { email, timestamp };
+    const newEntry = { name, email, company, interest, timestamp };
 
-    // A. Falls Supabase konfiguriert ist, in SQL-Datenbank schreiben
-    if (supabase) {
-      waitlistFeedback.textContent = "Eintragung läuft...";
-      waitlistFeedback.className = "form-feedback";
+    let webhookSuccess = false;
 
-      const { data, error } = await supabase
-        .from("waitlist")
-        .insert([{ email: email }]);
-
-      if (error) {
-        waitlistFeedback.textContent = "";
-        waitlistFeedback.className = "form-feedback error";
-        if (error.code === "23505") { // PostgreSQL Unique Constraint Error
-          waitlistFeedback.textContent = "Du bist bereits auf der Warteliste eingetragen!";
-        } else {
-          waitlistFeedback.textContent = `Datenbank-Fehler: ${error.message}`;
-        }
-        return;
-      }
-
-      // Queue-Nummer ermitteln (Anzahl Zeilen)
-      let queuePos = 128;
-      const { count, error: countError } = await supabase
-        .from("waitlist")
-        .select("*", { count: "exact", head: true });
-      
-      if (!countError && count !== null) {
-        queuePos = 127 + count;
-      }
-
-      waitlistFeedback.textContent = `Erfolgreich eingetragen! Du bist auf Platz #${queuePos} der SQL-Warteliste.`;
-      waitlistFeedback.className = "form-feedback success";
-      waitlistEmail.value = "";
-
-    } else {
-      // B. Fallback: Lokal im LocalStorage speichern (falls Supabase-Keys noch fehlen)
-      console.warn("Supabase ist nicht konfiguriert. Verwende localStorage als Fallback.");
-      let list = [];
+    // A. Webhook (z.B. n8n) triggern
+    if (WEBHOOK_URL) {
       try {
-        list = JSON.parse(localStorage.getItem("newsletter_waitlist")) || [];
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(newEntry)
+        });
+        if (response.ok) {
+          webhookSuccess = true;
+        } else {
+          console.error("Webhook returned error status:", response.status);
+        }
       } catch (err) {
-        list = [];
+        console.error("Webhook submission failed:", err);
       }
-
-      const exists = list.some(item => item.email.toLowerCase() === email.toLowerCase());
-      if (exists) {
-        waitlistFeedback.textContent = "Du bist bereits auf der Warteliste eingetragen!";
-        waitlistFeedback.classList.add("error");
-        return;
-      }
-
-      list.push(newEntry);
-      localStorage.setItem("newsletter_waitlist", JSON.stringify(list));
-
-      const queuePos = 127 + list.length;
-      waitlistFeedback.textContent = `Erfolgreich eingetragen (Lokal)! Du bist auf Platz #${queuePos}. (Bitte Supabase Keys in js/main.js eintragen!)`;
-      waitlistFeedback.classList.add("success");
-      waitlistEmail.value = "";
     }
 
-    // C. Optional: Webhook (z.B. n8n) triggern
+    // B. Lokales Backup im LocalStorage speichern (nützlich für Offline-Betrieb & Tests)
+    try {
+      let list = JSON.parse(localStorage.getItem("project_inquiries")) || [];
+      list.push(newEntry);
+      localStorage.setItem("project_inquiries", JSON.stringify(list));
+    } catch (err) {
+      console.error("Failed to save to localStorage:", err);
+    }
+
+    // Feedback an den Nutzer ausgeben
     if (WEBHOOK_URL) {
-      fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(newEntry)
-      }).catch(err => {
-        console.error("Webhook submission failed:", err);
-      });
+      if (webhookSuccess) {
+        inquiryFeedback.textContent = "Erfolgreich gesendet! Ich melde mich in Kürze bei dir.";
+        inquiryFeedback.className = "form-feedback success";
+        inquiryForm.reset();
+      } else {
+        inquiryFeedback.textContent = "Fehler beim Senden. Deine Anfrage wurde jedoch als lokales Backup gesichert.";
+        inquiryFeedback.className = "form-feedback error";
+      }
+    } else {
+      // Info, dass der Eintrag lokal gespeichert wurde (Webhook fehlt noch)
+      inquiryFeedback.textContent = "Erfolgreich lokal gespeichert! Bitte trage deine Webhook-URL in js/main.js ein.";
+      inquiryFeedback.className = "form-feedback success";
+      inquiryForm.reset();
     }
   });
 
-  // Admin feature: download waitlist as CSV after 5 clicks on Section Label
+  // Admin-Feature: Download aller Anfragen als CSV nach 5 Klicks auf das Sektions-Label
   let clickCount = 0;
   adminTrigger?.addEventListener("click", () => {
     clickCount++;
     if (clickCount >= 5) {
       clickCount = 0;
-      exportWaitlistToCSV();
+      exportInquiriesToCSV();
     }
   });
 
-  function exportWaitlistToCSV() {
-    // Wenn Supabase aktiv ist, aus Datenschutz- und Sicherheitsgründen das Frontend-Scraping verhindern
-    if (supabase) {
-      alert("Sicherheits-Hinweis:\n\nUm die E-Mail-Adressen deiner Abonnenten vor Missbrauch zu schützen, ist das Herunterladen der SQL-Datenbank über das Frontend gesperrt.\n\nDu kannst die Liste jederzeit sicher als CSV aus deinem Supabase-Dashboard (unter 'Table Editor' -> Tabelle auswählen -> 'Export CSV') exportieren.");
-      return;
-    }
-
-    // Fallback: LocalStorage-Liste herunterladen
+  function exportInquiriesToCSV() {
     let list = [];
     try {
-      list = JSON.parse(localStorage.getItem("newsletter_waitlist")) || [];
+      list = JSON.parse(localStorage.getItem("project_inquiries")) || [];
     } catch (err) {
       list = [];
     }
 
     if (list.length === 0) {
-      alert("Es sind noch keine lokalen E-Mail-Adressen auf der Warteliste registriert!");
+      alert("Es sind noch keine lokalen Anfragen registriert!");
       return;
     }
 
-    let csvContent = "data:text/csv;charset=utf-8,E-Mail,Eintragungsdatum\n";
+    let csvContent = "data:text/csv;charset=utf-8,Name,E-Mail,Firma,Interesse,Datum\n";
     list.forEach(entry => {
-      csvContent += `"${entry.email.replace(/"/g, '""')}","${entry.timestamp}"\n`;
+      const nameEsc = (entry.name || "").replace(/"/g, '""');
+      const emailEsc = (entry.email || "").replace(/"/g, '""');
+      const companyEsc = (entry.company || "").replace(/"/g, '""');
+      const interestEsc = (entry.interest || "").replace(/\n/g, " ").replace(/"/g, '""');
+      csvContent += `"${nameEsc}","${emailEsc}","${companyEsc}","${interestEsc}","${entry.timestamp}"\n`;
     });
 
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `warteliste_newsletter_${new Date().toISOString().split("T")[0]}.csv`);
+    link.setAttribute("download", `anfragen_${new Date().toISOString().split("T")[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   }
+
+  // —— Registrierungsschranke (Scroll-Sperre) Logik ——
+  const gateOverlay = document.querySelector(".gate-overlay");
+  const gateForm = document.getElementById("gate-form");
+  const gateEmail = document.getElementById("gate-email");
+  const gateFeedback = document.getElementById("gate-feedback");
+  const googleLoginBtn = document.getElementById("google-login-btn");
+
+  // Supabase initialisieren (für Google Login)
+  const SUPABASE_URL = "https://vfftsnmecqrbpjvqjads.supabase.co"; // Trage hier deine Supabase-Projekt-URL ein
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmZnRzbm1lY3FyYnBqdnFqYWRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0OTE5NjMsImV4cCI6MjA5NjA2Nzk2M30.vUQNwUs8WoZGKFb286AZxT8CZOmIdsITxKUf1YIix-8"; // Trage hier deinen Supabase Public Anon Key ein
+  let supabaseClient = null;
+
+  if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof window.supabase !== "undefined") {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+
+  // Auf Page-Load prüfen, ob bereits ein aktiver Supabase Google-Login vorliegt
+  if (supabaseClient) {
+    supabaseClient.auth.getSession().then(({ data: { session } }) => {
+      if (session && session.user) {
+        localStorage.setItem("portfolio_unlocked", "true");
+        document.body.classList.remove("gated-active");
+      }
+    });
+  }
+
+  // Navigationslinks blockieren, wenn gesperrt
+  document.querySelectorAll(".nav-link, .header-cta, .hero-cta .btn").forEach(link => {
+    link.addEventListener("click", (e) => {
+      if (document.body.classList.contains("gated-active")) {
+        const targetId = link.getAttribute("href");
+        // Nur Klicks blockieren, die nicht zum Hero scrollen (denn das Hero ist immer sichtbar)
+        if (targetId !== "#hero" && targetId !== "#") {
+          e.preventDefault();
+          // Overlay schütteln
+          if (gateOverlay) {
+            gateOverlay.classList.add("shake-animation");
+            setTimeout(() => {
+              gateOverlay.classList.remove("shake-animation");
+            }, 500);
+            gateEmail?.focus();
+          }
+        }
+      }
+    });
+  });
+
+  // Google OAuth Login
+  googleLoginBtn?.addEventListener("click", async () => {
+    // A. Falls Supabase konfiguriert ist, Google OAuth starten
+    if (supabaseClient && SUPABASE_URL && !SUPABASE_URL.includes("xxxx")) {
+      gateFeedback.textContent = "Google-Anmeldung wird gestartet...";
+      gateFeedback.className = "gate-feedback";
+      
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.href // Kehre nach Login zur aktuellen Seite zurück
+        }
+      });
+      
+      if (error) {
+        console.error("Google OAuth error:", error.message);
+        gateFeedback.textContent = `Login-Fehler: ${error.message}`;
+        gateFeedback.className = "gate-feedback error";
+      }
+    } else {
+      // B. Fallback Simulations-Modus (für Tests ohne konfigurierte Provider)
+      gateFeedback.textContent = "Google-Login simuliert (Test-Modus)...";
+      gateFeedback.className = "gate-feedback success";
+      
+      const timestamp = new Date().toISOString();
+      const mockEmail = "google-test-user@domain.de";
+      const payload = {
+        email: mockEmail,
+        event: "portfolio_unlock_google_mock",
+        timestamp: timestamp
+      };
+
+      // Webhook triggern
+      if (WEBHOOK_URL) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.error("Webhook trigger failed:", err);
+        }
+      }
+
+      // Speichern & freischalten
+      try {
+        localStorage.setItem("portfolio_unlocked", "true");
+        let list = JSON.parse(localStorage.getItem("gate_signups")) || [];
+        list.push({ email: mockEmail, timestamp });
+        localStorage.setItem("gate_signups", JSON.stringify(list));
+      } catch (err) {
+        console.error("localStorage save failed:", err);
+      }
+
+      setTimeout(() => {
+        document.body.classList.remove("gated-active");
+        window.dispatchEvent(new Event("resize"));
+      }, 800);
+    }
+  });
+
+  // Formular absenden & per E-Mail freischalten
+  gateForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = gateEmail.value.trim();
+    if (!email) return;
+
+    gateFeedback.textContent = "Verbindung wird hergestellt...";
+    gateFeedback.className = "gate-feedback";
+
+    const timestamp = new Date().toISOString();
+    const payload = {
+      email: email,
+      event: "portfolio_unlock",
+      timestamp: timestamp
+    };
+
+    // Webhook triggern
+    if (WEBHOOK_URL) {
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error("Gated webhook failed:", err);
+      }
+    }
+
+    // Unlocked Status in localStorage speichern
+    try {
+      localStorage.setItem("portfolio_unlocked", "true");
+      let list = JSON.parse(localStorage.getItem("gate_signups")) || [];
+      list.push({ email, timestamp });
+      localStorage.setItem("gate_signups", JSON.stringify(list));
+    } catch (err) {
+      console.error("localStorage save failed:", err);
+    }
+
+    // Freischalten
+    gateFeedback.textContent = "Freigeschaltet! Viel Spaß beim Lesen.";
+    gateFeedback.className = "gate-feedback success";
+
+    setTimeout(() => {
+      document.body.classList.remove("gated-active");
+      // Layout-Anpassungen erzwingen (z. B. Resize Trigger für Canvas und Parallax)
+      window.dispatchEvent(new Event("resize"));
+    }, 800);
+  });
 })();

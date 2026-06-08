@@ -1103,53 +1103,68 @@ main,
   margin-bottom: 1rem;
 }
 
-.waitlist-form {
-  max-width: 600px;
-  margin: 2rem auto 0;
-}
-
-.form-input-group {
-  display: flex;
+.inquiry-form {
+  max-width: 700px;
+  margin: 2.5rem auto 0;
+  text-align: left;
   background: var(--white);
+  padding: 2.5rem;
   border: var(--brutal-border);
   border-radius: var(--brutal-radius);
   box-shadow: var(--brutal-shadow);
-  padding: 0.35rem;
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.form-input-group:focus-within {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--ink);
+.inquiry-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
-.form-input-group input[type="email"] {
-  flex: 1;
-  border: none;
-  background: transparent;
-  padding: 0.85rem 1.25rem;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  color: var(--slate-900);
+.inquiry-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.form-input-group input[type="email"]:focus {
-  outline: none;
+.inquiry-form label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.form-input-group .btn {
-  border-radius: 8px;
-  padding: 0.75rem 1.75rem;
-  font-size: 1rem;
+.inquiry-form input[type="text"],
+.inquiry-form input[type="email"],
+.inquiry-form textarea {
+  width: 100%;
+  padding: 0.85rem 1.15rem;
   border: 2px solid var(--ink);
-  background: var(--blue-600);
-  color: var(--white);
-  box-shadow: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--slate-50);
+  color: var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 
-.form-input-group .btn:hover {
-  transform: none;
-  background: var(--blue-700);
+.inquiry-form input[type="text"]:focus,
+.inquiry-form input[type="email"]:focus,
+.inquiry-form textarea:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  background: var(--white);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.inquiry-form .form-submit-btn {
+  width: 100%;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  padding: 1.1rem;
 }
 
 .form-feedback {
@@ -1158,6 +1173,7 @@ main,
   font-weight: 700;
   font-size: 0.95rem;
   min-height: 1.5rem;
+  text-align: center;
 }
 
 .form-feedback.success {
@@ -1168,28 +1184,169 @@ main,
   color: #ef4444;
 }
 
-@media (max-width: 600px) {
-  .form-input-group {
-    flex-direction: column;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    gap: 0.75rem;
+@media (max-width: 768px) {
+  .inquiry-form .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
+  .inquiry-form {
+    padding: 1.5rem;
+  }
+}
 
-  .form-input-group input[type="email"] {
-    background: var(--white);
-    border: var(--brutal-border);
-    border-radius: 8px;
-    box-shadow: 3px 3px 0 var(--ink);
-    padding: 1rem;
-  }
+/* Registrierungsschranke (Scroll-Sperre) */
+body.gated-active {
+  overflow: hidden !important;
+  height: 100vh;
+}
 
-  .form-input-group .btn {
-    width: 100%;
-    border: var(--brutal-border);
-    box-shadow: 3px 3px 0 var(--yellow-500);
-    padding: 1rem;
-  }
+body.gated-active #gated-content-wrapper {
+  display: none !important;
+}
+
+.gate-overlay {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  width: calc(100% - 2.5rem);
+  max-width: 520px;
+  background: var(--white);
+  border: var(--brutal-border);
+  border-radius: var(--brutal-radius);
+  box-shadow: var(--brutal-shadow-blue);
+  padding: 2rem;
+  z-index: 10000;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+}
+
+body.gated-active .gate-overlay {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gate-overlay h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.gate-overlay p {
+  font-size: 0.95rem;
+  color: var(--slate-600);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.gate-form input[type="email"] {
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--slate-50);
+  color: var(--ink);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.gate-form input[type="email"]:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  background: var(--white);
+}
+
+.gate-feedback {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-height: 1.25rem;
+}
+
+.gate-feedback.success {
+  color: var(--blue-600);
+}
+
+.gate-feedback.error {
+  color: #ef4444;
+}
+
+/* Shake Animation */
+@keyframes gate-shake {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-52%) scale(1.02); }
+  20%, 40%, 60%, 80% { transform: translateX(-48%) scale(1.02); }
+}
+
+.gate-overlay.shake-animation {
+  animation: gate-shake 0.5s ease-in-out;
+  box-shadow: 0 0 0 4px #ef4444, var(--brutal-shadow-blue);
+}
+
+/* Google Login Button & Trennlinie */
+.google-login-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  padding: 0.85rem;
+  background: var(--white);
+  color: var(--ink);
+  border: var(--brutal-border);
+  box-shadow: var(--brutal-shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.google-login-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--blue-600);
+}
+
+.google-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.gate-separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--slate-400);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 1.25rem 0;
+}
+
+.gate-separator::before,
+.gate-separator::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1.5px solid var(--blue-100);
+}
+
+.gate-separator:not(:empty)::before {
+  margin-right: .75em;
+}
+
+.gate-separator:not(:empty)::after {
+  margin-left: .75em;
 }
